@@ -1,6 +1,8 @@
 package com.example.listajaime;
 
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -10,10 +12,21 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
+
+    private static final String TAG = "MainActivity";
 
     private final List<Coche> coches = new ArrayList<>();
     private CocheAdapter adaptador;
@@ -29,18 +42,40 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        coches.add(new Coche("Ibiza", "Seat", ""));
-        coches.add(new Coche("Golf", "Volkswagen", ""));
-        coches.add(new Coche("Corolla", "Toyota", ""));
-        coches.add(new Coche("Clio", "Renault", ""));
-        coches.add(new Coche("Model 3", "Tesla", ""));
-        coches.add(new Coche("Mustang", "Ford", ""));
-        coches.add(new Coche("Serie 3", "BMW", ""));
-        coches.add(new Coche("911", "Porsche", ""));
+        cargarCoches();
 
         RecyclerView rvCoches = findViewById(R.id.rvCoches);
         rvCoches.setLayoutManager(new LinearLayoutManager(this));
         adaptador = new CocheAdapter(coches);
         rvCoches.setAdapter(adaptador);
+    }
+
+    private void cargarCoches() {
+        try {
+            JSONArray array = new JSONArray(leerRaw(R.raw.datos));
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject objeto = array.getJSONObject(i);
+                coches.add(new Coche(
+                        objeto.getString("modelo"),
+                        objeto.getString("marca"),
+                        objeto.getString("imagen")));
+            }
+        } catch (IOException | JSONException e) {
+            Log.e(TAG, "No se ha podido leer datos.json", e);
+            Toast.makeText(this, "No se han podido cargar los coches", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private String leerRaw(int idRecurso) throws IOException {
+        try (InputStream entrada = getResources().openRawResource(idRecurso);
+             BufferedReader lector = new BufferedReader(
+                     new InputStreamReader(entrada, StandardCharsets.UTF_8))) {
+            StringBuilder texto = new StringBuilder();
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                texto.append(linea).append('\n');
+            }
+            return texto.toString();
+        }
     }
 }
