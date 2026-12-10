@@ -9,6 +9,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+
 import java.util.List;
 
 public class CocheAdapter extends RecyclerView.Adapter<CocheAdapter.CocheViewHolder> {
@@ -32,8 +34,9 @@ public class CocheAdapter extends RecyclerView.Adapter<CocheAdapter.CocheViewHol
         Coche coche = coches.get(position);
         holder.tvModelo.setText(coche.getModelo());
         holder.tvMarca.setText(coche.getMarca());
-        holder.ivImagen.setImageResource(coche.getImagen());
-    }
+        Glide.with(holder.itemView)
+                .load(coche.getImagen())
+                .into(holder.ivImagen);    }
 
     @Override
     public int getItemCount() {

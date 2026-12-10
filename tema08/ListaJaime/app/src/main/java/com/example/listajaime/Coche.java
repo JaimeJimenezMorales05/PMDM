@@ -3,9 +3,9 @@ package com.example.listajaime;
 public class Coche {
     private final String modelo;
     private final String marca;
-    private final int imagen;
+    private final String imagen;
 
-    public Coche(String modelo, String marca, int imagen) {
+    public Coche(String modelo, String marca, String imagen) {
         this.modelo = modelo;
         this.marca = marca;
         this.imagen = imagen;
@@ -13,5 +13,5 @@ public class Coche {
 
     public String getModelo() { return modelo; }
     public String getMarca() { return marca; }
-    public int getImagen() { return imagen; }
+    public String getImagen() { return imagen; }
 }

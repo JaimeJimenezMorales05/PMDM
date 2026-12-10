@@ -29,14 +29,14 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        coches.add(new Coche("Ibiza", "Seat", R.drawable.ic_launcher_foreground));
-        coches.add(new Coche("Golf", "Volkswagen", R.drawable.ic_launcher_foreground));
-        coches.add(new Coche("Corolla", "Toyota", R.drawable.ic_launcher_foreground));
-        coches.add(new Coche("Clio", "Renault", R.drawable.ic_launcher_foreground));
-        coches.add(new Coche("Model 3", "Tesla", R.drawable.ic_launcher_foreground));
-        coches.add(new Coche("Mustang", "Ford", R.drawable.ic_launcher_foreground));
-        coches.add(new Coche("Serie 3", "BMW", R.drawable.ic_launcher_foreground));
-        coches.add(new Coche("911", "Porsche", R.drawable.ic_launcher_foreground));
+        coches.add(new Coche("Ibiza", "Seat", ""));
+        coches.add(new Coche("Golf", "Volkswagen", ""));
+        coches.add(new Coche("Corolla", "Toyota", ""));
+        coches.add(new Coche("Clio", "Renault", ""));
+        coches.add(new Coche("Model 3", "Tesla", ""));
+        coches.add(new Coche("Mustang", "Ford", ""));
+        coches.add(new Coche("Serie 3", "BMW", ""));
+        coches.add(new Coche("911", "Porsche", ""));
 
         RecyclerView rvCoches = findViewById(R.id.rvCoches);
         rvCoches.setLayoutManager(new LinearLayoutManager(this));
