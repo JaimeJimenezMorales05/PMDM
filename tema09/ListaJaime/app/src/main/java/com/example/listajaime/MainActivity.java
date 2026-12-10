@@ -12,24 +12,26 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.Volley;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "MainActivity";
+    private static final String URL_LISTAR = "http://10.0.2.2/api/listar.php";
 
     private final List<Coche> coches = new ArrayList<>();
     private CocheAdapter adaptador;
+    private RequestQueue cola;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,17 +44,29 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        cargarCoches();
-
         RecyclerView rvCoches = findViewById(R.id.rvCoches);
         rvCoches.setLayoutManager(new LinearLayoutManager(this));
         adaptador = new CocheAdapter(coches);
         rvCoches.setAdapter(adaptador);
+
+        cola = Volley.newRequestQueue(this);
+        cargarCoches();
     }
 
     private void cargarCoches() {
+        JsonArrayRequest peticion = new JsonArrayRequest(
+                Request.Method.GET, URL_LISTAR, null,
+                respuesta -> rellenarLista(respuesta),
+                error -> {
+                    Log.e(TAG, "Error al pedir la lista", error);
+                    Toast.makeText(this, "No se ha podido conectar con el servidor", Toast.LENGTH_LONG).show();
+                });
+        cola.add(peticion);
+    }
+
+    private void rellenarLista(JSONArray array) {
+        coches.clear();
         try {
-            JSONArray array = new JSONArray(leerRaw(R.raw.datos));
             for (int i = 0; i < array.length(); i++) {
                 JSONObject objeto = array.getJSONObject(i);
                 coches.add(new Coche(
@@ -60,22 +74,10 @@ public class MainActivity extends AppCompatActivity {
                         objeto.getString("marca"),
                         objeto.getString("imagen")));
             }
-        } catch (IOException | JSONException e) {
-            Log.e(TAG, "No se ha podido leer datos.json", e);
-            Toast.makeText(this, "No se han podido cargar los coches", Toast.LENGTH_LONG).show();
+        } catch (JSONException e) {
+            Log.e(TAG, "Error al leer el JSON", e);
+            Toast.makeText(this, "Los datos del servidor no son correctos", Toast.LENGTH_LONG).show();
         }
-    }
-
-    private String leerRaw(int idRecurso) throws IOException {
-        try (InputStream entrada = getResources().openRawResource(idRecurso);
-             BufferedReader lector = new BufferedReader(
-                     new InputStreamReader(entrada, StandardCharsets.UTF_8))) {
-            StringBuilder texto = new StringBuilder();
-            String linea;
-            while ((linea = lector.readLine()) != null) {
-                texto.append(linea).append('\n');
-            }
-            return texto.toString();
-        }
+        adaptador.notifyDataSetChanged();
     }
 }
