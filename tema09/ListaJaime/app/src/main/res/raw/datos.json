@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "modelo": "Ibiza",
+    "marca": "Seat",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/2018_SEAT_Ibiza_SE_Technology_MPi_1.0_Front.jpg/500px-2018_SEAT_Ibiza_SE_Technology_MPi_1.0_Front.jpg"
+  },
+  {
+    "id": 2,
+    "modelo": "Golf",
+    "marca": "Volkswagen",
+    "imagen": "https://hips.hearstapps.com/hmg-prod/images/2025-volkswagen-golf-r-159-68e3cbbcc9a7e.jpg"
+  },
+  {
+    "id": 3,
+    "modelo": "Corolla",
+    "marca": "Toyota",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/2011_Toyota_Corolla_--_NHTSA.jpg/500px-2011_Toyota_Corolla_--_NHTSA.jpg"
+  },
+  {
+    "id": 4,
+    "modelo": "Clio",
+    "marca": "Renault",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Renault_Clio_V_%282023%29_1X7A1577.jpg/500px-Renault_Clio_V_%282023%29_1X7A1577.jpg"
+  },
+  {
+    "id": 5,
+    "modelo": "Model 3",
+    "marca": "Tesla",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Tesla_Model_3_%282023%29_IMG_9488_%28cropped%29.jpg/500px-Tesla_Model_3_%282023%29_IMG_9488_%28cropped%29.jpg"
+  },
+  {
+    "id": 6,
+    "modelo": "Mustang",
+    "marca": "Ford",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/2002FordMustang.jpg/250px-2002FordMustang.jpg"
+  },
+  {
+    "id": 7,
+    "modelo": "Serie 3",
+    "marca": "BMW",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/BMW_G20_IMG_0167.jpg/500px-BMW_G20_IMG_0167.jpg"
+  },
+  {
+    "id": 8,
+    "modelo": "911",
+    "marca": "Porsche",
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Porsche_992_Carrera_S_coupe_IMG_5838.jpg/500px-Porsche_992_Carrera_S_coupe_IMG_5838.jpg"
+  }
+]
