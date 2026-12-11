@@ -80,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
             for (int i = 0; i < array.length(); i++) {
                 JSONObject objeto = array.getJSONObject(i);
                 coches.add(new Coche(
+                        objeto.getInt("id"),
                         objeto.getString("modelo"),
                         objeto.getString("marca"),
                         objeto.getString("imagen")));

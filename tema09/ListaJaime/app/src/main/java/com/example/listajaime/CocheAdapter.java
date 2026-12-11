@@ -1,5 +1,6 @@
 package com.example.listajaime;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,7 +37,14 @@ public class CocheAdapter extends RecyclerView.Adapter<CocheAdapter.CocheViewHol
         holder.tvMarca.setText(coche.getMarca());
         Glide.with(holder.itemView)
                 .load(coche.getImagen())
-                .into(holder.ivImagen);    }
+                .into(holder.ivImagen);
+
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DetalleActivity.class);
+            intent.putExtra(DetalleActivity.EXTRA_ID, coche.getId());
+            v.getContext().startActivity(intent);
+        });
+    }
 
     @Override
     public int getItemCount() {
