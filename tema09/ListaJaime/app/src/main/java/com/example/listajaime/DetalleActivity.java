@@ -63,7 +63,11 @@ public class DetalleActivity extends AppCompatActivity {
                 respuesta -> mostrarCoche(respuesta),
                 error -> {
                     Log.e(TAG, "Error al pedir el detalle", error);
-                    mostrarMensaje("No se ha podido conectar con el servidor");
+                    if (error.networkResponse != null && error.networkResponse.statusCode == 404) {
+                        mostrarMensaje("Este coche ya no está en el servidor");
+                    } else {
+                        mostrarMensaje("No se ha podido conectar con el servidor");
+                    }
                 });
         cola.add(peticion);
     }
